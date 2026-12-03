@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLEARN — Apprendre autrement</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080d19;
+  --card:#111a2c;
+  --blue:#527cff;
+  --cyan:#31d9e8;
+  --text:#f4f7ff;
+  --muted:#8995ae;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 7%;border-bottom:1px solid #ffffff12;
+  position:sticky;top:0;background:#080d19ed;z-index:10;
+  backdrop-filter:blur(15px);
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:25px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+nav a:hover{color:white}
+.btn{
+  border:0;border-radius:10px;padding:12px 19px;
+  background:linear-gradient(120deg,var(--blue),#8055ee);
+  color:white;font-weight:700;cursor:pointer;
+}
+.hero{
+  padding:85px 7% 65px;
+  background:radial-gradient(ellipse at 80% 30%,#2346a833,transparent 50%);
+}
+.tag{
+  display:inline-block;padding:8px 13px;border-radius:30px;
+  color:var(--cyan);background:#31d9e815;
+  border:1px solid #31d9e833;font-size:11px;font-weight:700;
+}
+h1{font-size:clamp(40px,7vw,75px);line-height:1.08;
+margin:25px 0;letter-spacing:-3px}
+h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);max-width:540px;line-height:1.8}
+.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.secondary{
+  padding:12px 19px;border:1px solid #ffffff30;
+  border-radius:10px;color:white;background:transparent;
+  cursor:pointer;font-weight:600;
+}
+.stats{display:flex;gap:35px;margin-top:50px;flex-wrap:wrap}
+.stats strong{display:block;font-size:23px}
+.stats small{color:var(--muted)}
+section{padding:55px 7%}
+.section-head{margin-bottom:28px}
+.section-head h2{font-size:28px;margin-bottom:10px}
+.section-head p{color:var(--muted);font-size:13px}
+.classes,.subjects,.exercises{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--card);border:1px solid #ffffff12;
+ border-radius:17px;padding:23px;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:#527cff88}
+.class-number{font-size:34px;font-weight:900;color:var(--cyan)}
+.card h3{margin:13px 0 8px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.card button{margin-top:20px}
+.subject-icon{font-size:30px}
+.subject-card{border-top:3px solid var(--blue)}
+.exercise{margin-bottom:12px}
+.exercise strong{font-size:14px}
+.exercise p{margin-top:10px}
+#stone{
+ background:linear-gradient(135deg,#14244a,#111a2c);
+ border:1px solid #527cff55;border-radius:22px;
+ padding:30px;
+}
+#stone h2{font-size:30px;margin-bottom:12px}
+#stone p{color:var(--muted);line-height:1.7}
+.chat{
+ margin-top:25px;background:#080d19;border-radius:14px;
+ padding:15px;min-height:180px;
+}
+.messages{height:190px;overflow:auto}
+.message{
+ padding:12px;margin:8px 0;border-radius:10px;
+ background:#17243b;font-size:13px;line-height:1.6;
+}
+.user{background:#253d77;text-align:right}
+.chat-input{display:flex;gap:8px;margin-top:12px}
+.chat-input input{
+ flex:1;min-width:0;padding:13px;border-radius:9px;
+ border:1px solid #ffffff22;background:#111a2c;color:white;
+}
+footer{
+ padding:35px 7%;border-top:1px solid #ffffff15;
+ color:var(--muted);font-size:12px;text-align:center;
+}
+@media(max-width:650px){
+ nav{display:none}
+ header{padding:17px 5%}
+ .hero{padding:65px 5% 45px}
+ section{padding:45px 5%}
+ h1{letter-spacing:-2px}
+ .stats{gap:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">S<span>LEARN</span>.</div>
+ <nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#classes">Classes</a>
+  <a href="#matieres">Matières</a>
+  <a href="#exercices">Exercices</a>
+  <a href="#stone">STONE AI</a>
+ </nav>
+ <button class="btn" onclick="document.querySelector('#classes').scrollIntoView()">Commencer</button>
+</header>
+
+<main>
+<div class="hero" id="accueil">
+ <span class="tag">ÉDUCATION • TOGO 🇹🇬</span>
+ <h1>Ton avenir<br>commence <span>ici.</span></h1>
+ <p>
+  Bienvenue sur SLEARN, la plateforme d'apprentissage
+  conçue pour les lycéens togolais. Apprends, entraîne-toi
+  et progresse à ton rythme.
+ </p>
+ <div class="hero-actions">
+  <button class="btn" onclick="document.querySelector('#classes').scrollIntoView()">Explorer les cours →</button>
+  <button class="secondary" onclick="document.querySelector('#stone').scrollIntoView()">Découvrir STONE AI</button>
+ </div>
+ <div class="stats">
+  <div><strong>3</strong><small>Matières principales</small></div>
+  <div><strong>3</strong><small>Niveaux scolaires</small></div>
+  <div><strong>24/7</strong><small>Apprentissage</small></div>
+ </div>
+</div>
+
+<section id="classes">
+ <div class="section-head">
+  <h2>Choisis ta classe.</h2>
+  <p>Des ressources adaptées à ton niveau scolaire.</p>
+ </div>
+ <div class="classes">
+  <div class="card">
+   <div class="class-number">2nde</div>
+   <h3>Seconde</h3>
+   <p>Consolide tes bases et découvre de nouvelles notions.</p>
+   <button class="btn" onclick="chooseClass('Seconde')">Explorer →</button>
+  </div>
+  <div class="card">
+   <div class="class-number">1ère D</div>
+   <h3>Première D</h3>
+   <p>Approfondis tes connaissances scientifiques.</p>
+   <button class="btn" onclick="chooseClass('Première D')">Explorer →</button>
+  </div>
+  <div class="card">
+   <div class="class-number">Tle D</div>
+   <h3>Terminale D</h3>
+   <p>Prépare ton BAC avec des exercices et révisions.</p>
+   <button class="btn" onclick="chooseClass('Terminale D')">Explorer →</button>
+  </div>
+ </div>
+</section>
+
+<section id="matieres">
+ <div class="section-head">
+  <h2>Les matières scientifiques.</h2>
+  <p>Trois disciplines pour développer ton potentiel.</p>
+ </div>
+ <div class="subjects">
+  <div class="card subject-card">
+   <div class="subject-icon">📐</div>
+   <h3>Mathématiques</h3>
+   <p>Fonctions, géométrie, probabilités, algèbre et analyse.</p>
+  </div>
+  <div class="card subject-card">
+   <div class="subject-icon">⚛️</div>
+   <h3>Physique</h3>
+   <p>Mécanique, électricité, optique et énergie.</p>
+  </div>
+  <div class="card subject-card">
+   <div class="subject-icon">🧪</div>
+   <h3>Chimie</h3>
+   <p>Réactions chimiques, solutions, molécules et atomes.</p>
+  </div>
+ </div>
+</section>
+
+<section id="exercices">
+ <div class="section-head">
+  <h2>Entraîne ton cerveau.</h2>
+  <p>Quelques exercices pour commencer.</p>
+ </div>
+ <div class="exercises">
+  <div class="card">
+   <span class="tag">MATHÉMATIQUES</span>
+   <h3>Équation du second degré</h3>
+   <p class="exercise">Résoudre dans R : x² - 5x + 6 = 0.</p>
+   <button class="btn" onclick="showAnswer(1)">Voir la correction</button>
+   <p id="answer1" style="display:none;margin-top:15px;color:var(--cyan)">
+    Δ = 25 - 24 = 1. Les solutions sont x = 2 et x = 3.
+   </p>
+  </div>
+  <div class="card">
+   <span class="tag">PHYSIQUE</span>
+   <h3>Vitesse moyenne</h3>
+   <p class="exercise">Un mobile parcourt 100 m en 20 s. Calculer sa vitesse moyenne.</p>
+   <button class="btn" onclick="showAnswer(2)">Voir la correction</button>
+   <p id="answer2" style="display:none;margin-top:15px;color:var(--cyan)">
+    v = d/t = 100/20 = 5 m/s.
+   </p>
+  </div>
+  <div class="card">
+   <span class="tag">CHIMIE</span>
+   <h3>La mole</h3>
+   <p class="exercise">Combien de moles contient 18 g d'eau ? M(H₂O) = 18 g/mol.</p>
+   <button class="btn" onclick="showAnswer(3)">Voir la correction</button>
+   <p id="answer3" style="display:none;margin-top:15px;color:var(--cyan)">
+    n = m/M = 18/18 = 1 mol.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section id="stone">
+ <span class="tag">INTELLIGENCE ARTIFICIELLE</span>
+ <h2>Rencontre STONE AI.</h2>
+ <p>
+  Ton assistant pédagogique. Pose une question sur les mathématiques,
+  la physique ou la chimie et obtiens de l'aide.
+ </p>
+ <div class="chat">
+  <div class="messages" id="messages">
+   <div class="message">
+    🤖 Bonjour ! Je suis STONE. Je peux t'aider à comprendre
+    tes exercices scientifiques. Quelle est ta question ?
+   </div>
+  </div>
+  <div class="chat-input">
+   <input id="question" placeholder="Écris ta question ici..." />
+   <button class="btn" onclick="askStone()">Envoyer</button>
+  </div>
+ </div>
+ <p style="font-size:11px;margin-top:12px">
+  Version de démonstration : STONE nécessite une connexion à un service IA pour répondre réellement.
+ </p>
+</section>
+</main>
+
+<footer>
+ <div class="logo">S<span>LEARN</span>.</div>
+ <p style="margin-top:12px">Apprendre aujourd'hui. Réussir demain.</p>
+ <p style="margin-top:12px">© 2026 SLEARN — Projet éducatif togolais.</p>
+</footer>
+
+<script>
+function chooseClass(name){
+ alert("Tu as choisi : "+name+". Les cours arrivent bientôt !");
+}
+function showAnswer(n){
+ const el=document.getElementById("answer"+n);
+ el.style.display=el.style.display==="none"?"block":"none";
+}
+function askStone(){
+ const input=document.getElementById("question");
+ const box=document.getElementById("messages");
+ const q=input.value.trim();
+ if(!q)return;
+ box.innerHTML+=`<div class="message user"></div>`;
+ box.lastElementChild.textContent=q;
+ box.innerHTML+=`<div class="message">🤖 Je suis actuellement en mode démonstration. La connexion à l'intelligence artificielle STONE sera ajoutée dans une prochaine version.</div>`;
+ input.value="";
+ box.scrollTop=box.scrollHeight;
+}
+document.getElementById("question").addEventListener("keydown",e=>{
+ if(e.key==="Enter")askStone();
+});
+</script>
+</body>
+</html>
